@@ -415,7 +415,7 @@ function viewWorkout(){
     '<button class="secondary small" onclick="commentsOpen['+i+']=!commentsOpen['+i+'];render()">💬 COMMENTS'+(commentsOpen[i]?" ▲":" ▼")+'</button>'+
     '<button class="secondary small auto" onclick="removeExerciseFromWorkout('+i+')">🗑 Remove exercise</button></div>'+
     (infoOpen[i]?lastSessionHtml(en.name):"")+
-    '<div class="setrow muted"><span class="n">Set</span><span>'+(en.type==="timed"?"Seconds":"Reps")+'</span><span>'+(en.type==="timed"?"+kg":"kg")+'</span><span>RPE</span><span></span></div>'+
+    '<div class="setrow muted"><span class="n">Set</span><span style="font-weight:900;font-size:17px;color:var(--text)">'+en.repMin+'–'+en.repMax+'</span><span>'+(en.type==="timed"?"+kg":"kg")+'</span><span>RPE</span><span></span></div>'+
     (infoOpen[i]?'<p class="muted">🎯 Programmed RPE ≤ '+en.rpe+' — the RPE box starts there; overwrite it with what it actually felt like (e.g. programmed 8, felt 10) and that actual RPE is recorded.<br>⏭ Auto-advance on: tick ✓ on every working set and Hypertrophy GRIT moves you to the next exercise.</p>':"")+
     en.warmups.map((s,j)=>setRow(i,j,s,true)).join("")+
     (en.warmups.length?'<button class="secondary small" style="margin:2px 0 8px" onclick="skipAllWarmups('+i+')">⏭ Skip all warm-ups</button>':"")+
