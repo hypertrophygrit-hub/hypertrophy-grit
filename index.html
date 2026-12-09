@@ -54,7 +54,7 @@ body.light header{background:rgba(255,255,255,.92)}body.light nav{background:rgb
 textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:15px;font-family:inherit}
 .exrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .exrow:last-child{border-bottom:0}
-#floatTimer{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:50;background:#052e16;color:#fff;border:2px solid var(--accent);border-radius:999px;padding:10px 22px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
+#floatTimer{position:fixed;left:50%;transform:translateX(-50%);bottom:92px;z-index:9998;background:#052e16;color:#fff;border:2px solid var(--accent);border-radius:999px;padding:10px 22px;font-size:28px;font-weight:900;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
 </style>
 </head>
 <body>
@@ -316,8 +316,19 @@ function startAdhoc(){
     entries:adhoc.exercises.map(e=>({exerciseId:e.id,name:e.name,type:e.type,repMin:e.repMin,repMax:e.repMax,rpe:e.rpe,
       restSets:e.restSets??90,restAfter:e.restAfter??120,
       warmups:warmupRamp(e.weight,e.warmups||0),
-      note:"",sets:Array.from({length:e.sets},()=>({reps:"",weight:e.weight,rpe:"",done:false}))}))};
+      note:"",sets:Array.from({length:e.sets},(_,j)=>({reps:prefillReps(e,j),weight:e.weight,rpe:"",done:false}))}))};
   adhoc=null; acquireWakeLock(); render();
+}
+function prefillReps(e,j){
+  for(const h of state.history){
+    const en=h.entries.find(x=>x.name===e.name);
+    if(en&&en.sets[j]){
+      const last=+en.sets[j].reps;
+      return last>=e.repMax?e.repMin:last; /* hit max -> range resets */
+    }
+    if(en)break;
+  }
+  return e.repMin; /* first session: start of prescribed range */
 }
 function startWorkout(dayId){
   const p=activeProgramme(), d=p.days.find(x=>x.id===dayId);
@@ -340,7 +351,7 @@ function skipSet(i,j,isWarm){
 function setRow(i,j,s,isWarm){
   const en=workout.entries[i], arr=isWarm?"warmups":"sets";
   const isAmrap=!isWarm&&en.amrap&&j===en.sets.length-1;
-  const valLabel=isAmrap?"AMRAP reps":en.type==="timed"?"sec":"reps";
+  const valLabel=isAmrap?"AMRAP":en.repMin+"–"+en.repMax;
   return '<div class="setrow'+(isWarm?" warm":"")+'" style="'+(s.skipped?"opacity:.45":"")+'"><span class="n">'+(isWarm?"W"+(j+1):(j+1))+(isAmrap?" 🔥":"")+'</span>'+
     '<input inputmode="numeric" placeholder="'+valLabel+'" value="'+s.reps+'" onchange="workout.entries['+i+'].'+arr+'['+j+'].reps=this.value">'+
     '<input inputmode="decimal" placeholder="'+(en.type==="timed"?"+kg":"kg")+'" value="'+(s.weight||"")+'" onchange="workout.entries['+i+'].'+arr+'['+j+'].weight=parseFloat(this.value)||0">'+
@@ -386,7 +397,7 @@ function workoutAddCardHtml(){
 function viewWorkout(){
   $("#subtitle").textContent=workout.dayName;
   $("#app").innerHTML=
-    '<div class="card"><p class="muted" style="text-align:center" id="restLabel">Rest timer — starts automatically when you tick a set ✓</p><div class="timer" id="timer">00:00</div>'+
+    '<div class="card" style="position:sticky;top:8px;z-index:40"><p class="muted" style="text-align:center" id="restLabel">Rest timer — starts automatically when you tick a set ✓</p><div class="timer" id="timer">00:00</div>'+
     '<p class="muted" style="text-align:center" id="elapsed">Workout time 0:00</p>'+
     '<div class="row"><button class="secondary" onclick="startTimer(90)">⏱ 90s rest</button>'+
     '<button class="secondary" onclick="startTimer(180)">⏱ 3min rest</button>'+
