@@ -10,7 +10,7 @@
 <style>
 :root{--bg:#0b1120;--card:#111827;--card2:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#22c55e;--danger:#ef4444;--border:#374151;--warm:#f59e0b;--timer:#22c55e;--markup:#38bdf8;--trainDay:#22c55e;--restDay:#374151}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{font-size:17px;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px}
+html,body{overscroll-behavior:none}body{font-size:17px;margin:0;touch-action:pan-y;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px}
 header{position:sticky;top:0;background:rgba(11,17,32,.92);backdrop-filter:blur(8px);padding:14px 16px;border-bottom:1px solid var(--border);z-index:5}
 header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
 main{padding:14px;max-width:720px;margin:0 auto}
@@ -340,7 +340,25 @@ function startWorkout(dayId){
   acquireWakeLock();
   render();
 }
-function cancelWorkout(){ if(confirm("Discard this workout?")){workout=null;stopTimer();stopSW();releaseWakeLock();render();} }
+function saveWorkout(){ try{ if(workout)localStorage.setItem("grit-workout",JSON.stringify(workout));
+  else localStorage.removeItem("grit-workout"); }catch(e){} }
+function restoreWorkout(){ try{ const w=JSON.parse(localStorage.getItem("grit-workout")||"null");
+  if(w&&w.entries&&w.entries.length){ workout=w; return true; } }catch(e){} return false; }
+setInterval(saveWorkout,2000);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)saveWorkout();});
+window.addEventListener("beforeunload",saveWorkout);
+function exitApp(){
+  saveWorkout(); save();
+  if(workout&&!confirm("Your workout is saved and will be restored when you reopen. Close Hypertrophy GRIT?"))return;
+  stopTimer(); stopSW(); releaseWakeLock();
+  document.body.innerHTML='<div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:#0b0f14;color:#fff">'+
+   '<img src="icon.svg" style="width:96px;height:96px;border-radius:22px"><h1>HYPERTROPHY GRIT</h1>'+
+   '<p>Everything is saved. 💪<br>Grow · Recover · Improve · Train</p>'+
+   '<button onclick="location.reload()" style="background:#22c55e;border:0;border-radius:12px;padding:14px 26px;font-size:18px;font-weight:800">Reopen app</button>'+
+   '<p style="opacity:.6">You can now swipe the app away safely.</p></div>';
+  try{window.close();}catch(e){}
+}
+function cancelWorkout(){ if(confirm("Discard this workout?")){workout=null;saveWorkout();stopTimer();stopSW();releaseWakeLock();render();} }
 
 let commentsOpen={}, infoOpen={};
 function skipAllWarmups(i){ workout.entries[i].warmups.forEach(w=>{w.skipped=true;w.done=false;}); render(); }
@@ -353,9 +371,9 @@ function setRow(i,j,s,isWarm){
   const isAmrap=!isWarm&&en.amrap&&j===en.sets.length-1;
   const valLabel=isAmrap?"AMRAP":en.repMin+"–"+en.repMax;
   return '<div class="setrow'+(isWarm?" warm":"")+'" style="'+(s.skipped?"opacity:.45":"")+'"><span class="n">'+(isWarm?"W"+(j+1):(j+1))+(isAmrap?" 🔥":"")+'</span>'+
-    '<input inputmode="numeric" placeholder="'+valLabel+'" value="'+s.reps+'" onchange="workout.entries['+i+'].'+arr+'['+j+'].reps=this.value">'+
-    '<input inputmode="decimal" placeholder="'+(en.type==="timed"?"+kg":"kg")+'" value="'+(s.weight||"")+'" onchange="workout.entries['+i+'].'+arr+'['+j+'].weight=parseFloat(this.value)||0">'+
-    '<input inputmode="decimal" placeholder="'+en.rpe+'" value="'+(s.rpe||"")+'" onchange="workout.entries['+i+'].'+arr+'['+j+'].rpe=this.value">'+
+    '<input inputmode="numeric" placeholder="'+valLabel+'" value="'+s.reps+'" oninput="workout.entries['+i+'].'+arr+'['+j+'].reps=this.value;saveWorkout()" onchange="saveWorkout()" >'+
+    '<input inputmode="decimal" placeholder="'+(en.type==="timed"?"+kg":"kg")+'" value="'+(s.weight||"")+'" oninput="workout.entries['+i+'].'+arr+'['+j+'].weight=parseFloat(this.value)||0;saveWorkout()" onchange="saveWorkout()" >'+
+    '<input inputmode="decimal" placeholder="'+en.rpe+'" value="'+(s.rpe||"")+'" oninput="workout.entries['+i+'].'+arr+'['+j+'].rpe=this.value;saveWorkout()" onchange="saveWorkout()" >'+
     '<button class="check '+(s.done?"done":"")+'" onclick="toggleSet('+i+','+j+','+(isWarm?1:0)+',this)">✓</button>'+
     '<button class="secondary small auto" title="Skip set" onclick="skipSet('+i+','+j+','+(isWarm?1:0)+')">'+(s.skipped?"↩":"⏭")+'</button></div>'+
     (s.skipped?'<p class="muted" style="margin:2px 0 6px">Set skipped</p>':"")+
@@ -564,7 +582,7 @@ function finishWorkout(){
     state.notes.unshift({id:uid(),date:workout.date,exercise:en.name,dayName:workout.dayName,text:en.note.trim()}); });
   state.history.unshift({id:uid(),date:workout.date,durationMin,adhoc:!!workout.adhoc,programmeId:workout.programmeId,
     programmeName:workout.programmeName,dayId:workout.dayId,dayName:workout.dayName,entries:results});
-  save(); workout=null; stopTimer(); stopSW(); stopElapsed(); releaseWakeLock(); ping();
+  save(); workout=null; saveWorkout(); stopTimer(); stopSW(); stopElapsed(); releaseWakeLock(); ping();
   $("#subtitle").textContent="Workout saved";
   const fmtSet=(e,s)=>s.reps+(e.type==="timed"?"s":"")+(s.weight?(e.type==="timed"?" +":" × ")+fmtW(s.weight)+"kg":"")+(s.rpe?" @"+s.rpe:"");
   $("#app").innerHTML='<div class="card"><h2>✅ Workout complete · '+durationMin+' min</h2>'+
@@ -2252,6 +2270,7 @@ function viewSettings(){
       item("support","❤️","Support Hypertrophy GRIT","Donate via PayPal")+
       head("Danger zone")+
       item("danger","⚠️","Reset & Delete","Reset settings · delete data · start fresh")+
+      '<button class="danger" style="margin:10px 0" onclick="exitApp()">⏻ Close app (everything saved)</button>'+
       '<p class="muted">Looking for the Routine Library? It lives in 📋 Routines. Training Calendar and History live in 📊 Progress.</p>';
     return;
   }
@@ -2353,7 +2372,7 @@ function resetAll(){ if(confirm("Delete all programmes and history?")){state=def
 refreshDatalist(); applySettings();
 const _q=new URLSearchParams(location.search);
 if(_q.get("view")){ view=_q.get("view"); if(_q.get("section"))settingsSection=_q.get("section"); }
-render(); showSplash();
+if(restoreWorkout()){view='today';} render(); showSplash();
 if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 </script>
 </body>
