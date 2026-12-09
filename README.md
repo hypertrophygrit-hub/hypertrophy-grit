@@ -1,50 +1,85 @@
-# Hypertrophy Coach — installable training app
+# Hypertrophy GRIT
+
+**Grow · Recover · Improve · Train**
 
 A simple, efficient hypertrophy training and planning app.
-No account, no cloud: all data stays on your phone.
+
+**Free for all users — no subscriptions. No paywalls. Ever.**
+
+No account and no cloud: your routines, training history and
+measurements stay on your phone.
 
 ## What it does
 
-- **Train:** pick a day, log reps and weight per set, rest timer
-  (90s / 3min) with vibration when time is up.
-- **Automatic progression:** every exercise has a progression rule —
-  - *Double:* hit the top of the rep range on all sets → weight goes
-    up by your chosen increment next session.
-  - *Linear:* hit the minimum reps on all sets → weight goes up.
-  - *Reps:* bodyweight work — beat your total reps.
-  - *None:* manual.
-- **Programmes:** build and edit your own — days, exercises, sets,
-  rep ranges, starting weights, increments, RPE caps.
-  Your Block 4 draft is preloaded as the starting programme.
-- **History:** every workout saved, with a progress chart per exercise.
-- **Backup:** export/import your data as a JSON file.
+- **Train:** a minimalist training screen with the planned day,
+  per-set reps, weight and RPE, programmable rest breaks, a rest
+  timer with ping and vibration, auto-advance between exercises,
+  skippable warm-up and working sets, and guidance hidden behind
+  each exercise's INFO button.
+- **Programmable progression:** choose the rule per exercise —
+  progress weight or reps on success, keep everything unchanged
+  after a miss, or reduce after a chosen number of fails. AMRAP
+  final sets can be programmed and recorded too.
+- **Routines:** build your own, or start from 48 template routines
+  across Beginner, Intermediate and Advanced sections. Mark one
+  routine as your current routine and it is loaded when the app
+  opens. Routines can be shared and imported with a preview first.
+- **Exercise library:** 441 exercises in nine muscle groups, with
+  sub-groups, also-trains information, muscle graphics, form cues
+  and custom exercises.
+- **Progress:** on-demand progress graphs, a training calendar,
+  session history and correction of mistakenly recorded sessions,
+  with progression recalculated from the corrected numbers.
+- **Measurements and backup:** record body measurements, back up
+  or restore your data, and use the reset/delete options in
+  Settings when you want a fresh start.
+- **AI help (optional):** copy a ready-made prompt to an AI such as
+  Muse or Claude and import the routine it returns, or connect
+  your own GPT, Claude or custom/MCP-compatible endpoint in
+  Settings. Any API key you enter is stored only on your device.
 
-## How to install it on your phone (free, 2 minutes)
+## Install it on your phone with GitHub Pages
 
-The app is a PWA — it installs from the browser and then works
-offline like a normal app. It just needs to be hosted somewhere
-with HTTPS. Easiest options:
+Hypertrophy GRIT is a PWA: it installs from Chrome and then works
+offline like a normal app. It needs to be hosted over HTTPS.
 
-### Option A — Netlify Drop (no account needed to try)
-1. Go to https://app.netlify.com/drop on a computer.
-2. Drag this whole folder onto the page.
-3. Netlify gives you a URL like `https://something.netlify.app`.
-4. Open that URL in Chrome on your Pixel.
-5. Chrome menu (⋮) → **Install app** (or **Add to Home screen**).
+1. Create a free account at <https://github.com> if you do not
+   already have one.
+2. Choose **+ → New repository**, name it `hypertrophy-grit`, set
+   it to **Public**, and create the repository.
+3. Choose **uploading an existing file** (or **Add file → Upload
+   files**).
+4. Unzip the app download, open the `hypertrophy-app` folder, and
+   upload the five files inside it — `index.html`,
+   `manifest.json`, `sw.js`, `icon.svg` and `README.md`. Upload
+   the files themselves, not the folder.
+5. Choose **Commit changes**.
+6. Go to **Settings → Pages**. Under “Build and deployment”, set
+   the source to **Deploy from a branch**, the branch to `main`,
+   and the folder to `/ (root)`, then save.
+7. Wait a minute and refresh the Pages screen. Your address will
+   look like `https://YOUR-USERNAME.github.io/hypertrophy-grit/`.
+8. Open that address in Chrome on your phone, then choose
+   **⋮ menu → Install app**.
 
-### Option B — GitHub Pages (permanent, free)
-1. Create a free GitHub account and a new repository.
-2. Upload the four files in this folder.
-3. Settings → Pages → deploy from the main branch.
-4. Open the Pages URL in Chrome on your phone and install as above.
+A public repository means anyone with the link can open the empty
+app. Your training data is not in the repository and does not
+leave your phone. Do not upload a backup file or an API key to
+GitHub.
 
-### Option C — just try it
-Open `index.html` in any browser. Everything works except
-installing and offline mode.
+## Updating
 
-## Notes
+When a new version is available, open the repository, choose
+**Add file → Upload files**, upload the replacement files and
+commit them. The installed app picks up the update when it next
+opens; your training data stays on your phone.
 
-- Data is stored in the browser on your phone. If you clear Chrome's
-  site data, it's gone — use **Data → Export backup** now and then.
-- Updating the app later: replace the files on your host; the
-  installed app picks up the new version automatically.
+## Data and backups
+
+Data is stored in the browser on your phone. Clearing Chrome's
+site data will remove it, so export a backup now and then from
+the app's backup settings.
+
+## Contact
+
+Questions or feedback: <hypertrophy.grit@gmail.com>

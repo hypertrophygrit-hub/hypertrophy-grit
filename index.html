@@ -10,22 +10,22 @@
 <style>
 :root{--bg:#0b1120;--card:#111827;--card2:#1f2937;--text:#f3f4f6;--muted:#9ca3af;--accent:#22c55e;--danger:#ef4444;--border:#374151;--warm:#f59e0b;--timer:#22c55e;--markup:#38bdf8;--trainDay:#22c55e;--restDay:#374151}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px}
+body{font-size:17px;margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:76px}
 header{position:sticky;top:0;background:rgba(11,17,32,.92);backdrop-filter:blur(8px);padding:14px 16px;border-bottom:1px solid var(--border);z-index:5}
 header h1{margin:0;font-size:20px}header p{margin:2px 0 0;color:var(--muted);font-size:13px}
 main{padding:14px;max-width:720px;margin:0 auto}
 .card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{margin:0 0 8px;font-size:17px}.card h3{margin:14px 0 6px;font-size:15px}
-.muted{color:var(--muted);font-size:13px}
-button{background:var(--accent);color:#052e16;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:15px;cursor:pointer}
+.card h2{margin:0 0 8px;font-size:20px}.card h3{margin:14px 0 6px;font-size:17px}
+.muted{color:var(--muted);font-size:15px}
+button{background:var(--accent);color:#052e16;border:0;border-radius:10px;padding:11px 16px;font-weight:700;font-size:17px;cursor:pointer}
 button.secondary{background:var(--card2);color:var(--text);border:1px solid var(--border)}
 button.danger{background:transparent;color:var(--danger);border:1px solid var(--danger)}
-button.small{padding:7px 10px;font-size:13px;border-radius:8px}
+button.small{padding:9px 12px;font-size:15px;border-radius:8px}
 button:active{transform:scale(.98)}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .row>*{flex:1}.row>.auto{flex:0 0 auto}
-input,select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:15px}
-label{font-size:12px;color:var(--muted);display:block;margin:8px 0 3px}
+input,select{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:12px;font-size:17px}
+label{font-size:14px;color:var(--muted);display:block;margin:8px 0 3px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -35,14 +35,14 @@ label{font-size:12px;color:var(--muted);display:block;margin:8px 0 3px}
 .check{width:40px;height:42px;border-radius:9px;background:var(--card2);border:1px solid var(--border);color:var(--muted);font-size:18px;padding:0}
 .check.done{background:var(--accent);color:#052e16;border-color:var(--accent)}
 nav{position:fixed;bottom:0;left:0;right:0;background:rgba(17,24,39,.97);border-top:1px solid var(--border);display:flex;z-index:5}
-nav button{flex:1;background:none;color:var(--muted);border-radius:0;padding:12px 4px;font-size:13px}
+nav button{flex:1;background:none;color:var(--muted);border-radius:0;padding:14px 4px;font-size:15px}
 nav button.active{color:var(--accent)}
 .pill{display:inline-block;background:var(--card2);border:1px solid var(--border);border-radius:999px;padding:2px 9px;font-size:12px;color:var(--muted);margin:0 4px 4px 0}
 .pill.today{border-color:var(--trainDay);color:var(--trainDay)}
 .pill.rest{border-color:var(--restDay);color:var(--muted)}
 .up{color:var(--accent);font-weight:700}.same{color:var(--muted)}
 canvas{width:100%;height:180px;background:var(--card2);border-radius:10px}
-.timer{font-size:28px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--timer)}
+.timer{font-size:34px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;color:var(--timer)}
 .hidden{display:none}
 details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .stopwatch{font-size:22px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
@@ -54,6 +54,7 @@ body.light header{background:rgba(255,255,255,.92)}body.light nav{background:rgb
 textarea{width:100%;background:var(--card2);color:var(--text);border:1px solid var(--border);border-radius:9px;padding:10px;font-size:15px;font-family:inherit}
 .exrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--border)}
 .exrow:last-child{border-bottom:0}
+#floatTimer{position:fixed;left:50%;transform:translateX(-50%);bottom:84px;z-index:50;background:#052e16;color:#fff;border:2px solid var(--accent);border-radius:999px;padding:10px 22px;font-size:24px;font-weight:800;font-variant-numeric:tabular-nums;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none}
 </style>
 </head>
 <body>
@@ -490,8 +491,12 @@ function startElapsed(){ stopElapsed();
 function stopElapsed(){ if(elapsedInt)clearInterval(elapsedInt); elapsedInt=null; }
 function startTimer(sec){ stopTimer(); timerSec=sec; tick();
   timerInt=setInterval(()=>{timerSec--;tick();if(timerSec<=0){stopTimer();ping();if(state.settings.vibration&&navigator.vibrate)navigator.vibrate([200,100,200]);const el=$("#restLabel");if(el)el.textContent="⏰ Rest over — next set!";}},1000); }
-function tick(){ const t=$("#timer"); if(t)t.textContent=String(Math.floor(Math.max(timerSec,0)/60)).padStart(2,"0")+":"+String(Math.max(timerSec,0)%60).padStart(2,"0"); }
-function stopTimer(){ if(timerInt)clearInterval(timerInt); timerInt=null; }
+function tick(){ const txt=String(Math.floor(Math.max(timerSec,0)/60)).padStart(2,"0")+":"+String(Math.max(timerSec,0)%60).padStart(2,"0");
+  const t=$("#timer"); if(t)t.textContent=txt;
+  let f=$("#floatTimer"); if(!f){f=document.createElement("div");f.id="floatTimer";document.body.appendChild(f);}
+  f.textContent="⏱ "+txt; f.style.display=timerSec>0?"block":"none"; }
+function stopTimer(){ if(timerInt)clearInterval(timerInt); timerInt=null;
+  const f=$("#floatTimer"); if(f&&timerSec<=0)f.style.display="none"; }
 function startSW(){ stopSW(); swStart=Date.now();
   swInt=setInterval(()=>{ const el=$("#sw"); if(el)el.textContent=((Date.now()-swStart)/1000).toFixed(1)+"s"; },100); }
 function stopSW(){ if(swInt)clearInterval(swInt); swInt=null; }
