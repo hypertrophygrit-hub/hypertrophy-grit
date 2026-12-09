@@ -1,0 +1,44 @@
+{
+ "background_color": "#0b1120",
+ "description": "Hypertrophy GRIT \u2014 Grow, Recover, Improve, Train. Simple hypertrophy training, programme planning and automatic progression. Free for all users.",
+ "display": "standalone",
+ "icons": [
+  {
+   "purpose": "any",
+   "sizes": "any",
+   "src": "icon.svg",
+   "type": "image/svg+xml"
+  }
+ ],
+ "name": "Hypertrophy GRIT",
+ "scope": ".",
+ "short_name": "Hypertrophy GRIT",
+ "start_url": ".",
+ "theme_color": "#111827",
+ "shortcuts": [
+  {
+   "name": "Start training",
+   "short_name": "Train",
+   "description": "Open today's workout",
+   "url": "./index.html?view=today"
+  },
+  {
+   "name": "Progress",
+   "short_name": "Progress",
+   "description": "See your progress",
+   "url": "./index.html?view=progress"
+  },
+  {
+   "name": "Training calendar",
+   "short_name": "Calendar",
+   "description": "Days you trained",
+   "url": "./index.html?view=settings&section=calendar"
+  },
+  {
+   "name": "Measurements",
+   "short_name": "Measurements",
+   "description": "Log a measurement",
+   "url": "./index.html?view=settings&section=measurements"
+  }
+ ]
+}
